@@ -1,0 +1,20 @@
+{
+  "name": "himanta-cv",
+  "version": "13.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "fetch:culture": "node scripts/fetch-culture.mjs",
+    "test:static": "python tests/v10-static.py",
+    "test:browser": "python tests/v10-browser.py",
+    "test:legal": "python tests/v13_1-legal.py",
+    "test:legal:offline": "python tests/v13_1-offline.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

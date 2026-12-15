@@ -1,4 +1,4 @@
-# HIMANTA.CV V13.1 — Legal & Privacy Update
+# HIMANTA.CV V13.2 — Production Hardening
 
 A static multi-page TypeScript personal website, based on V10, itself built from the original V9 archive. No server or runtime framework is required. English and Hindi remain separate, crawlable documents. This edition preserves the V9 cinematic visual identity, project illustrations, biography (with corrected hometown), journey, eight draft journal articles and shared footer.
 
@@ -13,6 +13,15 @@ For editing: `npm ci`, then `npm run dev`. The lockfile pins TypeScript 5.8.3 wi
 Three owner-supplied cover images are stored locally. The four remaining V9 assets are real external-source URLs, not AI-generated substitutes: Christopher Nolan and Michael Jackson photographs, GTA cover compilation and Assassin's Creed anniversary book artwork. The environment blocked network downloads, so the four originals could not be bundled. Available source and rights credits appear on About. V11 removes the individual Breaking Bad and Better Call Saul credit rows at the owner’s request; the locally supplied covers are unchanged and remain subject to the general rights notice. Real photograph sources were rechecked on Wikimedia Commons; the GTA publisher page was not accessible during this build. Downloading on your network may still fail.
 
 Run `npm run fetch:culture`, then `npm run build` to cache successfully downloaded images locally. No credentials are needed. Failed sources are retained and the shelf displays a readable title instead of broken images. You can manually save appropriately licensed files under `public/assets/culture/` and update `src/culture.ts` if a source changes. Respect copyright and applicable Creative Commons attribution/share-alike requirements; secure rights for the commercial cover images before publishing.
+
+## V13.2 production hardening
+
+- Five browser security headers are configured in `vercel.json`; Vercel retains its existing HSTS. CSP restricts executable inline scripts to exact SHA-256 hashes, permits the existing local assets and three external image hosts, and blocks framing and unused browser APIs. Inline styles remain permitted for the existing cultural layout and offline fallback. Re-run the regression test when an inline script changes.
+- Project text retains full opacity during the scroll reveal; art motion and the original once-per-session portrait flight are unchanged. Project links have contextual accessible names. Initial reveal measurements are batched before DOM writes; scroll geometry is read inside animation frames.
+- Responsive 320w portrait derived from the original, with the original 661w WebP retained for high-density displays. Motion trails use the smaller blurred variant; no portrait replacement or aspect-ratio change.
+- Run `python tests/v13_2-hardening.py` after `npm run build` (install BeautifulSoup and Playwright Chromium first). `--offline` checks CSP script hashes and browser behavior in a local document using an additional test-only hash for the inlined module; it is not a replacement for real response-header testing.
+- **Canonical domain:** the source deliberately retains `https://himanta.cv`. In Vercel Domains, first configure the apex as Production, then configure `www.himanta.cv` to redirect permanently to the apex. Do not add a conflicting repository redirect while Vercel redirects the apex to www. Verify that the apex returns 200, www returns 308 to the apex, and the sitemap has the same canonical host. This dashboard change is not made by the build.
+- After deployment, repeat SSL Labs, Security Headers, PageSpeed (both devices), and Schema Validator. Do not treat old audit scores as new results. No analytics or additional runtime dependencies introduced.
 
 ## V13.1 legal and privacy update
 

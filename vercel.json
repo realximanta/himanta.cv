@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-90Z44AmFHAp5s4YefUpxPwmgCa2Cvl/9vGvO7kEerOk=' 'sha256-XKCIn9ZV46heTJDLrsWuNgUoWe6Wvt7u9esqpfDVnqs=' 'sha256-sRN8yoPe1yXMYAtrae6Cv+ANYdV9nOMuS471zbX5R00=' 'sha256-p475MqiUq9vdldhOOzT2+F3CRuwca9iNV0JMK7jOJXw='; style-src 'self' 'unsafe-inline'; img-src 'self' https://upload.wikimedia.org https://asset.kompas.com https://mangaverse.it; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-90Z44AmFHAp5s4YefUpxPwmgCa2Cvl/9vGvO7kEerOk=' 'sha256-XKCIn9ZV46heTJDLrsWuNgUoWe6Wvt7u9esqpfDVnqs=' 'sha256-sRN8yoPe1yXMYAtrae6Cv+ANYdV9nOMuS471zbX5R00=' 'sha256-p475MqiUq9vdldhOOzT2+F3CRuwca9iNV0JMK7jOJXw='; style-src 'self' 'unsafe-inline'; img-src 'self' https://upload.wikimedia.org https://asset.kompas.com https://mangaverse.it https://lumiere-a.akamaihd.net; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'none'"
         },
         {
           "key": "X-Frame-Options",

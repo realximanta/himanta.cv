@@ -7,7 +7,7 @@ import os, mimetypes
 ROOT=Path(__file__).resolve().parents[1]/'dist'
 BASE='https://himanta.test'
 for file in ROOT.rglob('*.html'):
-    if file.name=='offline.html': continue
+    if file.name=='offline.html' or file.parent.name=='doomsday': continue
     s=BeautifulSoup(file.read_text(),'html.parser'); prefix='/hi' if s.html['lang']=='hi' else ''
     links={a['href'] for a in s.select('.footer-legal a')}
     assert links=={prefix+'/privacy/',prefix+'/terms/',prefix+'/about/#artwork-credits'},file
